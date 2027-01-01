@@ -4,6 +4,17 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from modules.ai_engine import FilmForgeAI
+film_forge = FilmForgeAI()
+
+st.title("FilmForgeAI")
+st.write("AI Film Script Recommender")
+
+idea = st.text_input("Enter your film idea")
+
+if st.button("Generate Script"):
+    if idea:
+        result = film_forge.generate_script(idea)
+        st.write(result)
 from modules.recommender import recommend_genres
 from modules.database import (
     initialize_database,
